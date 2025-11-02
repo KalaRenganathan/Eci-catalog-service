@@ -1,0 +1,859 @@
+
+
+
+
+<!DOCTYPE html>
+<html>
+  <head>
+    
+
+      
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <meta name="robots" content="NONE,NOARCHIVE" />
+      
+
+      <title>Product List – Django REST framework</title>
+
+      
+        
+          <link rel="stylesheet" type="text/css" href="/static/rest_framework/css/bootstrap.min.css"/>
+          <link rel="stylesheet" type="text/css" href="/static/rest_framework/css/bootstrap-tweaks.css"/>
+        
+
+        <link rel="stylesheet" type="text/css" href="/static/rest_framework/css/prettify.css"/>
+        <link rel="stylesheet" type="text/css" href="/static/rest_framework/css/default.css"/>
+        
+      
+
+    
+  </head>
+
+  
+  <body class="">
+
+    <div class="wrapper">
+      
+        <div class="navbar navbar-static-top navbar-inverse"
+             role="navigation" aria-label="navbar">
+          <div class="container">
+            <span>
+              
+                <a class='navbar-brand' rel="nofollow" href='https://www.django-rest-framework.org/'>
+                    Django REST framework
+                </a>
+              
+            </span>
+            <ul class="nav navbar-nav pull-right">
+              
+                
+                  
+                
+              
+            </ul>
+          </div>
+        </div>
+      
+
+      <div class="container">
+        
+          <ul class="breadcrumb">
+            
+              
+                <li><a href="/v1/catalog/">Api Root</a></li>
+              
+            
+              
+                <li class="active"><a href="/v1/catalog/products/">Product List</a></li>
+              
+            
+          </ul>
+        
+
+        <!-- Content -->
+        <div id="content" role="main" aria-label="content">
+          
+
+          <div class="region"  aria-label="request form">
+          
+
+          
+            <form id="get-form" class="pull-right">
+              <fieldset>
+                
+                  <div class="btn-group format-selection">
+                    <a class="btn btn-primary js-tooltip" href="/v1/catalog/products/" rel="nofollow" title="Make a GET request on the Product List resource">GET</a>
+
+                    <button class="btn btn-primary dropdown-toggle js-tooltip" data-toggle="dropdown" title="Specify a format for the GET request">
+                      <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu">
+                      
+                        <li>
+                          <a class="js-tooltip format-option" href="/v1/catalog/products/?format=json" rel="nofollow" title="Make a GET request on the Product List resource with the format set to `json`">json</a>
+                        </li>
+                      
+                        <li>
+                          <a class="js-tooltip format-option" href="/v1/catalog/products/?format=api" rel="nofollow" title="Make a GET request on the Product List resource with the format set to `api`">api</a>
+                        </li>
+                      
+                    </ul>
+                  </div>
+                
+              </fieldset>
+            </form>
+          
+
+          
+            <form class="button-form" action="/v1/catalog/products/" data-method="OPTIONS">
+              <button class="btn btn-primary js-tooltip" title="Make an OPTIONS request on the Product List resource">OPTIONS</button>
+            </form>
+          
+
+          
+
+          
+
+          
+            <button style="float: right; margin-right: 10px" data-toggle="modal" data-target="#filtersModal" class="btn btn-default">
+              <span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+              Filters
+            </button>
+          
+
+          
+          </div>
+
+            <div class="content-main" role="main"  aria-label="main content">
+              <div class="page-header">
+                <h1>Product List</h1>
+              </div>
+              <div class="pull-left">
+                
+                  <p></p>
+                
+              </div>
+
+              
+                <nav class="pull-right">
+                  <ul class="pagination">
+  
+    <li class="disabled">
+      <a href="#" aria-label="Previous">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+  
+
+  
+    
+      
+        <li class="active">
+          <a href="http://127.0.0.1:55820/v1/catalog/products/">1</a>
+        </li>
+      
+    
+  
+    
+      
+        <li>
+          <a href="http://127.0.0.1:55820/v1/catalog/products/?page=2">2</a>
+        </li>
+      
+    
+  
+    
+      
+        <li>
+          <a href="http://127.0.0.1:55820/v1/catalog/products/?page=3">3</a>
+        </li>
+      
+    
+  
+    
+      <li class="disabled">
+        <a href="#"><span aria-hidden="true">&hellip;</span></a>
+      </li>
+    
+  
+    
+      
+        <li>
+          <a href="http://127.0.0.1:55820/v1/catalog/products/?page=6">6</a>
+        </li>
+      
+    
+  
+
+  
+    <li>
+      <a href="http://127.0.0.1:55820/v1/catalog/products/?page=2" aria-label="Next">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+  
+</ul>
+
+                </nav>
+              
+
+              <div class="request-info" aria-label="request info">
+                <pre class="prettyprint"><b>GET</b> /v1/catalog/products/</pre>
+              </div>
+
+              <div class="response-info" aria-label="response info">
+                <pre class="prettyprint"><span class="meta nocode"><b>HTTP 200 OK</b>
+<b>Allow:</b> <span class="lit">GET, POST, HEAD, OPTIONS</span>
+<b>Content-Type:</b> <span class="lit">application/json</span>
+<b>Vary:</b> <span class="lit">Accept</span>
+
+</span>{
+    &quot;count&quot;: 120,
+    &quot;next&quot;: &quot;<a href="http://127.0.0.1:55820/v1/catalog/products/?page=2" rel="nofollow">http://127.0.0.1:55820/v1/catalog/products/?page=2</a>&quot;,
+    &quot;previous&quot;: null,
+    &quot;results&quot;: [
+        {
+            &quot;product_id&quot;: 120,
+            &quot;sku&quot;: &quot;SKU0120&quot;,
+            &quot;name&quot;: &quot;Prod120&quot;,
+            &quot;category&quot;: &quot;Books&quot;,
+            &quot;price&quot;: &quot;1205.58&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.785441Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.785499Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 119,
+            &quot;sku&quot;: &quot;SKU0119&quot;,
+            &quot;name&quot;: &quot;Prod119&quot;,
+            &quot;category&quot;: &quot;Electronics&quot;,
+            &quot;price&quot;: &quot;4412.48&quot;,
+            &quot;is_active&quot;: true,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.782014Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.782037Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 118,
+            &quot;sku&quot;: &quot;SKU0118&quot;,
+            &quot;name&quot;: &quot;Prod118&quot;,
+            &quot;category&quot;: &quot;Electronics&quot;,
+            &quot;price&quot;: &quot;2020.11&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.778444Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.778471Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 117,
+            &quot;sku&quot;: &quot;SKU0117&quot;,
+            &quot;name&quot;: &quot;Prod117&quot;,
+            &quot;category&quot;: &quot;Clothing&quot;,
+            &quot;price&quot;: &quot;2708.81&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.775143Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.775167Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 116,
+            &quot;sku&quot;: &quot;SKU0116&quot;,
+            &quot;name&quot;: &quot;Prod116&quot;,
+            &quot;category&quot;: &quot;Books&quot;,
+            &quot;price&quot;: &quot;1200.29&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.771813Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.771854Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 115,
+            &quot;sku&quot;: &quot;SKU0115&quot;,
+            &quot;name&quot;: &quot;Prod115&quot;,
+            &quot;category&quot;: &quot;Clothing&quot;,
+            &quot;price&quot;: &quot;1871.21&quot;,
+            &quot;is_active&quot;: true,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.767737Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.767777Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 114,
+            &quot;sku&quot;: &quot;SKU0114&quot;,
+            &quot;name&quot;: &quot;Prod114&quot;,
+            &quot;category&quot;: &quot;Clothing&quot;,
+            &quot;price&quot;: &quot;696.42&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.764228Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.764249Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 113,
+            &quot;sku&quot;: &quot;SKU0113&quot;,
+            &quot;name&quot;: &quot;Prod113&quot;,
+            &quot;category&quot;: &quot;Clothing&quot;,
+            &quot;price&quot;: &quot;2219.49&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.759840Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.759879Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 112,
+            &quot;sku&quot;: &quot;SKU0112&quot;,
+            &quot;name&quot;: &quot;Prod112&quot;,
+            &quot;category&quot;: &quot;Electronics&quot;,
+            &quot;price&quot;: &quot;4695.66&quot;,
+            &quot;is_active&quot;: true,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.756256Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.756305Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 111,
+            &quot;sku&quot;: &quot;SKU0111&quot;,
+            &quot;name&quot;: &quot;Prod111&quot;,
+            &quot;category&quot;: &quot;Books&quot;,
+            &quot;price&quot;: &quot;2844.57&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.752279Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.752303Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 110,
+            &quot;sku&quot;: &quot;SKU0110&quot;,
+            &quot;name&quot;: &quot;Prod110&quot;,
+            &quot;category&quot;: &quot;Books&quot;,
+            &quot;price&quot;: &quot;3420.90&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.748833Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.748856Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 109,
+            &quot;sku&quot;: &quot;SKU0109&quot;,
+            &quot;name&quot;: &quot;Prod109&quot;,
+            &quot;category&quot;: &quot;Electronics&quot;,
+            &quot;price&quot;: &quot;4253.57&quot;,
+            &quot;is_active&quot;: true,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.745251Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.745276Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 108,
+            &quot;sku&quot;: &quot;SKU0108&quot;,
+            &quot;name&quot;: &quot;Prod108&quot;,
+            &quot;category&quot;: &quot;Books&quot;,
+            &quot;price&quot;: &quot;3671.60&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.741090Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.741150Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 107,
+            &quot;sku&quot;: &quot;SKU0107&quot;,
+            &quot;name&quot;: &quot;Prod107&quot;,
+            &quot;category&quot;: &quot;Electronics&quot;,
+            &quot;price&quot;: &quot;1372.16&quot;,
+            &quot;is_active&quot;: true,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.736987Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.737011Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 106,
+            &quot;sku&quot;: &quot;SKU0106&quot;,
+            &quot;name&quot;: &quot;Prod106&quot;,
+            &quot;category&quot;: &quot;Electronics&quot;,
+            &quot;price&quot;: &quot;2982.01&quot;,
+            &quot;is_active&quot;: true,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.733704Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.733753Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 105,
+            &quot;sku&quot;: &quot;SKU0105&quot;,
+            &quot;name&quot;: &quot;Prod105&quot;,
+            &quot;category&quot;: &quot;Electronics&quot;,
+            &quot;price&quot;: &quot;2803.75&quot;,
+            &quot;is_active&quot;: true,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.726551Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.726576Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 104,
+            &quot;sku&quot;: &quot;SKU0104&quot;,
+            &quot;name&quot;: &quot;Prod104&quot;,
+            &quot;category&quot;: &quot;Electronics&quot;,
+            &quot;price&quot;: &quot;4362.59&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.713734Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.713773Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 103,
+            &quot;sku&quot;: &quot;SKU0103&quot;,
+            &quot;name&quot;: &quot;Prod103&quot;,
+            &quot;category&quot;: &quot;Electronics&quot;,
+            &quot;price&quot;: &quot;1060.83&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.710092Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.710112Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 102,
+            &quot;sku&quot;: &quot;SKU0102&quot;,
+            &quot;name&quot;: &quot;Prod102&quot;,
+            &quot;category&quot;: &quot;Books&quot;,
+            &quot;price&quot;: &quot;3564.14&quot;,
+            &quot;is_active&quot;: true,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.706885Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.706907Z&quot;
+        },
+        {
+            &quot;product_id&quot;: 101,
+            &quot;sku&quot;: &quot;SKU0101&quot;,
+            &quot;name&quot;: &quot;Prod101&quot;,
+            &quot;category&quot;: &quot;Clothing&quot;,
+            &quot;price&quot;: &quot;280.30&quot;,
+            &quot;is_active&quot;: false,
+            &quot;created_at&quot;: &quot;2025-11-02T07:34:34.703133Z&quot;,
+            &quot;updated_at&quot;: &quot;2025-11-02T07:34:34.703207Z&quot;
+        }
+    ]
+}</pre>
+              </div>
+            </div>
+
+            
+              
+                <div class="tabbable">
+                  
+                    <ul class="nav nav-tabs form-switcher">
+                      <li>
+                        <a name='html-tab' href="#post-object-form" data-toggle="tab">HTML form</a>
+                      </li>
+                      <li>
+                        <a name='raw-tab' href="#post-generic-content-form" data-toggle="tab">Raw data</a>
+                      </li>
+                    </ul>
+                  
+
+                  <div class="well tab-content">
+                    
+                      <div class="tab-pane" id="post-object-form">
+                        
+                          <form action="/v1/catalog/products/" method="POST" enctype="multipart/form-data" class="form-horizontal" novalidate>
+                            <fieldset>
+                              <input type="hidden" name="csrfmiddlewaretoken" value="ODIvOWtk3EtwQjh4DVk3JpjBTT7Ys0XJ6SDJjZKiPmdve7jtakBb1d76MXaMx7Gg">
+                              
+
+  
+
+  
+    <div class="form-group ">
+  
+    <label class="col-sm-2 control-label ">
+      Sku
+    </label>
+  
+
+  <div class="col-sm-10">
+    <input name="sku" class="form-control" type="text"  value="" >
+
+    
+
+    
+  </div>
+</div>
+
+  
+
+  
+    <div class="form-group ">
+  
+    <label class="col-sm-2 control-label ">
+      Name
+    </label>
+  
+
+  <div class="col-sm-10">
+    <input name="name" class="form-control" type="text"  value="" >
+
+    
+
+    
+  </div>
+</div>
+
+  
+
+  
+    <div class="form-group ">
+  
+    <label class="col-sm-2 control-label ">
+      Category
+    </label>
+  
+
+  <div class="col-sm-10">
+    <input name="category" class="form-control" type="text"  value="" >
+
+    
+
+    
+  </div>
+</div>
+
+  
+
+  
+    <div class="form-group ">
+  
+    <label class="col-sm-2 control-label ">
+      Price
+    </label>
+  
+
+  <div class="col-sm-10">
+    <input name="price" class="form-control" type="text"  value="" >
+
+    
+
+    
+  </div>
+</div>
+
+  
+
+  
+    <div class="form-group horizontal-checkbox ">
+  
+    <label class="col-sm-2 control-label ">
+      Is active
+    </label>
+  
+
+  <div class="col-sm-10">
+    <input type="checkbox" name="is_active" value="true" >
+
+    
+
+    
+  </div>
+</div>
+
+  
+
+  
+
+  
+
+
+                              <div class="form-actions">
+                                <button class="btn btn-primary js-tooltip" title="Make a POST request on the Product List resource">POST</button>
+                              </div>
+                            </fieldset>
+                          </form>
+                        
+                      </div>
+                    
+
+                    <div class="tab-pane" id="post-generic-content-form">
+                      
+                        <form action="/v1/catalog/products/" method="POST" class="form-horizontal">
+                          <fieldset>
+                            
+
+
+  <div class="form-group">
+    <label for="id__content_type" class="col-sm-2 control-label">Media type:</label>
+    <div class="col-sm-10">
+      <select name="_content_type" data-override="content-type" id="id__content_type" class="form-control">
+  <option value="application/json" selected>application/json</option>
+
+  <option value="application/x-www-form-urlencoded">application/x-www-form-urlencoded</option>
+
+  <option value="multipart/form-data">multipart/form-data</option>
+
+</select>
+      <span class="help-block"></span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="id__content" class="col-sm-2 control-label">Content:</label>
+    <div class="col-sm-10">
+      <textarea name="_content" cols="40" rows="10" data-override="content" id="id__content" class="form-control">
+{
+    &quot;sku&quot;: &quot;&quot;,
+    &quot;name&quot;: &quot;&quot;,
+    &quot;category&quot;: &quot;&quot;,
+    &quot;price&quot;: null,
+    &quot;is_active&quot;: false
+}</textarea>
+      <span class="help-block"></span>
+    </div>
+  </div>
+
+
+                            <div class="form-actions">
+                              <button class="btn btn-primary js-tooltip" title="Make a POST request on the Product List resource">POST</button>
+                            </div>
+                          </fieldset>
+                        </form>
+                      
+                    </div>
+                  </div>
+                </div>
+              
+
+              
+            
+          
+        </div><!-- /.content -->
+      </div><!-- /.container -->
+    </div><!-- ./wrapper -->
+
+    
+      <div class="modal fade" id="filtersModal" tabindex="-1" role="dialog" aria-labelledby="filters" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Filters</h4>
+    </div>
+      <div class="modal-body">
+          
+          
+          
+<h2>Field filters</h2>
+<form class="form" action="" method="get">
+    <p>
+    <label for="id_sku">Sku:</label>
+    <input type="text" name="sku" id="id_sku">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_sku__iexact">Sku:</label>
+    <input type="text" name="sku__iexact" id="id_sku__iexact">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_sku__in">Sku is in:</label>
+    <input type="text" name="sku__in" aria-describedby="id_sku__in_helptext" id="id_sku__in">
+    
+      <span class="helptext" id="id_sku__in_helptext">Multiple values may be separated by commas.</span>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_product_id">Product id:</label>
+    <input type="number" name="product_id" step="any" id="id_product_id">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_product_id__in">Product id is in:</label>
+    <input type="number" name="product_id__in" step="any" aria-describedby="id_product_id__in_helptext" id="id_product_id__in">
+    
+      <span class="helptext" id="id_product_id__in_helptext">Multiple values may be separated by commas.</span>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_category">Category:</label>
+    <input type="text" name="category" id="id_category">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_category__iexact">Category:</label>
+    <input type="text" name="category__iexact" id="id_category__iexact">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_category__in">Category is in:</label>
+    <input type="text" name="category__in" aria-describedby="id_category__in_helptext" id="id_category__in">
+    
+      <span class="helptext" id="id_category__in_helptext">Multiple values may be separated by commas.</span>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_is_active">Is active:</label>
+    <select name="is_active" id="id_is_active">
+  <option value="" selected>Unknown</option>
+
+  <option value="true">Yes</option>
+
+  <option value="false">No</option>
+
+</select>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_price">Price:</label>
+    <input type="number" name="price" step="any" id="id_price">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_price__gte">Price is greater than or equal to:</label>
+    <input type="number" name="price__gte" step="any" id="id_price__gte">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_price__lte">Price is less than or equal to:</label>
+    <input type="number" name="price__lte" step="any" id="id_price__lte">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_created_at__gte">Created at is greater than or equal to:</label>
+    <input type="text" name="created_at__gte" id="id_created_at__gte">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_created_at__lte">Created at is less than or equal to:</label>
+    <input type="text" name="created_at__lte" id="id_created_at__lte">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_updated_at__gte">Updated at is greater than or equal to:</label>
+    <input type="text" name="updated_at__gte" id="id_updated_at__gte">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_updated_at__lte">Updated at is less than or equal to:</label>
+    <input type="text" name="updated_at__lte" id="id_updated_at__lte">
+    
+    
+      
+    
+  </p>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+          
+          <hr/>
+          
+<h2>Search</h2>
+<form class="form-inline">
+  <div class="form-group">
+    <div class="input-group">
+      <input type="text" class="form-control" style="width: 350px" name="search" value="">
+      <span class="input-group-btn">
+        <button class="btn btn-default" type="submit"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Search</button>
+      </span>
+    </div>
+  </div>
+</form>
+
+          
+          <hr/>
+          
+
+<h2>Ordering</h2>
+<div class="list-group">
+    
+        
+            <a href="/v1/catalog/products/?ordering=product_id" class="list-group-item">product_id - ascending</a>
+        
+    
+        
+            <a href="/v1/catalog/products/?ordering=-product_id" class="list-group-item">product_id - descending</a>
+        
+    
+        
+            <a href="/v1/catalog/products/?ordering=price" class="list-group-item">price - ascending</a>
+        
+    
+        
+            <a href="/v1/catalog/products/?ordering=-price" class="list-group-item">price - descending</a>
+        
+    
+        
+            <a href="/v1/catalog/products/?ordering=created_at" class="list-group-item">created_at - ascending</a>
+        
+    
+        
+            <a href="/v1/catalog/products/?ordering=-created_at" class="list-group-item">created_at - descending</a>
+        
+    
+        
+            <a href="/v1/catalog/products/?ordering=updated_at" class="list-group-item">updated_at - ascending</a>
+        
+    
+        
+            <a href="/v1/catalog/products/?ordering=-updated_at" class="list-group-item active">
+                <span class="glyphicon glyphicon-ok" style="float: right" aria-hidden="true"></span> updated_at - descending
+            </a>
+        
+    
+        
+            <a href="/v1/catalog/products/?ordering=name" class="list-group-item">name - ascending</a>
+        
+    
+        
+            <a href="/v1/catalog/products/?ordering=-name" class="list-group-item">name - descending</a>
+        
+    
+</div>
+
+          
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+      <script type="application/json" id="drf_csrf">
+        {
+          "csrfHeaderName": "X-CSRFTOKEN",
+          "csrfToken": "ODIvOWtk3EtwQjh4DVk3JpjBTT7Ys0XJ6SDJjZKiPmdve7jtakBb1d76MXaMx7Gg"
+        }
+      </script>
+      <script src="/static/rest_framework/js/jquery-3.7.1.min.js"></script>
+      <script src="/static/rest_framework/js/ajax-form.js"></script>
+      <script src="/static/rest_framework/js/csrf.js"></script>
+      <script src="/static/rest_framework/js/bootstrap.min.js"></script>
+      <script src="/static/rest_framework/js/prettify-min.js"></script>
+      <script src="/static/rest_framework/js/default.js"></script>
+      <script src="/static/rest_framework/js/load-ajax-form.js"></script>
+    
+
+  </body>
+  
+</html>

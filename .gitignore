@@ -1,3 +1,27 @@
+# Secrets & local env
+.env
+.env.* 
+
+# Django/py
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Static collected locally
+staticfiles/
+
+# Venvs & IDE
+venv/ .venv/ .env/
+.vscode/ .idea/
+
+# DB dumps / local data
+*.sqlite3
+*mysql*/
+*postgres*/
+
+
+
 .venv/
 __pycache__
 *.pyc

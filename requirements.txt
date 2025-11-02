@@ -1,0 +1,13 @@
+Django>=5.0,<6.0
+djangorestframework>=3.15
+django-filter>=24.2
+pymysql>=1.1.0
+python-dotenv>=1.0.1
+drf-spectacular>=0.27
+drf-spectacular-sidecar>=2024.3.1
+PyYAML>=6.0
+cryptography>=42.0
+prometheus-client==0.20.0
+python-json-logger
+gunicorn>=21.2      # <-- ADD THIS
+whitenoise>=6.6

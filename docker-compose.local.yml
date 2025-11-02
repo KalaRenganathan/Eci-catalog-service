@@ -1,0 +1,80 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: eci-catalog-db
+    environment:
+      MYSQL_DATABASE: catalog_db
+      MYSQL_USER: catalog_user
+      MYSQL_PASSWORD: S123pass
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - catalog_mysql_data_v4:/var/lib/mysql
+    ports:
+      - "33311:3306"          # host port changed to avoid 3311 conflicts
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: eci-rabbit
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: rabbit
+      RABBITMQ_DEFAULT_PASS: rabbit
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: eci-mailhog
+    ports:
+      - "11026:1025"          # SMTP (host)
+      - "18026:8025"          # Web UI (host)
+
+  catalog:
+    volumes:
+      - ./catalog/data:/app/data:ro   # <— to read your CSVs for the import command
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eci-catalog
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
+    environment:
+      DOTENV_DISABLE: "true"   
+      DATABASE_HOST: db
+      DATABASE_PORT: "3306"
+      DATABASE_NAME: catalog_db
+      DATABASE_USER: catalog_user
+      DATABASE_PASSWORD: S123pass     # <-- matches DB above
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: rabbit
+      RABBITMQ_PASS: rabbit
+      DJANGO_SETTINGS_MODULE: "catalog.settings"   # <-- make sure this matches your project module
+    ports:
+      - "55820:8000"
+    command: >
+      sh -c "
+      python manage.py migrate --noinput &&
+       gunicorn eci_catalog.wsgi:application
+        --bind 0.0.0.0:8000
+        --workers 2
+        --threads 4
+        --timeout 60
+        --keep-alive 30
+        --access-logfile - --error-logfile - "
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  catalog_mysql_data_v4: {}

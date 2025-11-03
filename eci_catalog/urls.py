@@ -13,6 +13,7 @@ urlpatterns = [
     path('v1/catalog/', include('catalog.urls')),              # mount the app
     path('v1/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('v1/docs/', SpectacularSwaggerView.as_view(url_name='schema')),
+    path("v1/", include("catalog.pricing.urls")),
     #path("metrics", metrics_view), 
     #path("metrics/", metrics_view),  
     re_path(r"^metrics/?$", metrics_view),   # <-- keep this at root

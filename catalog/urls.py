@@ -9,4 +9,5 @@ router.register(r'products', ProductViewSet, basename='product')  # <-- NO leadi
 urlpatterns = [
     path('health/', health, name='catalog-health'),
     path('', include(router.urls)),  # yields /v1/catalog/products/...
+   
 ]
